@@ -1,7 +1,7 @@
 extends Control
 
 const TITLE_SCREEN = 'res://scenes/title_screen.tscn'
-const OPENING_SCENE = 'res://scenes/opening_sequence.tscn'
+const OPENING_SCENE = 'res://scenes/debug.tscn'
 
 @onready var back_button: Button = $margin/layout/footer/back
 

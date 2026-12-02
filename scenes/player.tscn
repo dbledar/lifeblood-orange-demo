@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://doc3vr0plrb5u"]
+
+[ext_resource type="Script" uid="uid://hhl7tl3rhpb6" path="res://scr/player.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(32, 64)
+
+[node name="player" type="CharacterBody2D" unique_id=1089084639]
+script = ExtResource("1_g2els")
+
+[node name="block" type="Polygon2D" parent="." unique_id=245293752]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-16, -32, 16, -32, 16, 32, -16, 32)
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=1073520844]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="camera" type="Camera2D" parent="." unique_id=492522821]
