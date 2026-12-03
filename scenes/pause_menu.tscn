@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bt0l5w0jhi5f4"]
+
+[ext_resource type="Script" uid="uid://vgidf5udpa60" path="res://scr/pause_menu.gd" id="1_n87rw"]
+
+[node name="pause" type="Control" unique_id=1298273507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n87rw")
+
+[node name="margin" type="MarginContainer" parent="." unique_id=40674998]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="ColorRect" parent="margin" unique_id=1122127204]
+layout_mode = 2
+color = Color(0.36, 0.36, 0.36, 0.2627451)
+
+[node name="vbox" type="VBoxContainer" parent="margin" unique_id=1059388599]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="center" type="CenterContainer" parent="margin/vbox" unique_id=1393608419]
+layout_mode = 2
+
+[node name="menu" type="VBoxContainer" parent="margin/vbox/center" unique_id=697457133]
+layout_mode = 2
+
+[node name="text" type="Label" parent="margin/vbox/center/menu" unique_id=1344670419]
+layout_mode = 2
+text = "GAME PAUSED"
+horizontal_alignment = 1
+
+[node name="resume" type="Button" parent="margin/vbox/center/menu" unique_id=1924078746]
+layout_mode = 2
+text = "Resume"
+
+[node name="settings" type="Button" parent="margin/vbox/center/menu" unique_id=599798380]
+layout_mode = 2
+text = "Settings"
+
+[node name="save" type="Button" parent="margin/vbox/center/menu" unique_id=849719892]
+layout_mode = 2
+text = "Save Game"
+
+[node name="quit" type="Button" parent="margin/vbox/center/menu" unique_id=32480888]
+layout_mode = 2
+text = "Quit"
+
+[node name="footer" type="HBoxContainer" parent="margin/vbox" unique_id=690963558]
+layout_mode = 2

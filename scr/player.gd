@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 
 func _physics_process(delta: float) -> void:
+	'''Handles player movement'''
 	if not is_on_floor():
 		var rising := velocity.y < 0.0
 		var holding_jump := Input.is_action_pressed('jump')

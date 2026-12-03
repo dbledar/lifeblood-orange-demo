@@ -1,7 +1,7 @@
 extends Control
 
 const TITLE_SCREEN = 'res://scenes/title_screen.tscn'
-const OPENING_SCENE = 'res://scenes/debug.tscn'
+const GAMEPLAY_SCENE = 'res://scenes/gameplay.tscn'
 
 @onready var back_button: Button = $margin/layout/footer/back
 
@@ -81,11 +81,11 @@ func on_select_pressed(slot: int) -> void:
 		var save_data: Dictionary = SaveManager.read_slot(slot)
 		SaveManager.pending_save = save_data
 
-		var scene_path: String = save_data.get('scene_path', OPENING_SCENE)
-		get_tree().change_scene_to_file(scene_path)
+		var scene_path: String = save_data.get('scene_path', GAMEPLAY_SCENE)
+		GameManager.change_scene(scene_path)
 	else:
 		SaveManager.pending_save = { }
-		get_tree().change_scene_to_file(OPENING_SCENE)
+		GameManager.change_scene(GAMEPLAY_SCENE)
 
 
 func on_delete_pressed(slot: int) -> void:
@@ -97,10 +97,11 @@ func on_delete_pressed(slot: int) -> void:
 
 func on_back_pressed() -> void:
 	'''Input detection for the back button'''
-	get_tree().change_scene_to_file(TITLE_SCREEN)
+	GameManager.go_back()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	'''Automatically goes back to title screen if escape is pressed.'''
 	if event.is_action_pressed('ui_cancel'):
 		get_viewport().set_input_as_handled()
-		get_tree().change_scene_to_file(TITLE_SCREEN)
+		GameManager.go_back()

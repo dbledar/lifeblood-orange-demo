@@ -4,6 +4,9 @@ extends Control
 @onready var settings_button : Button = $margin/vbox/center/menu/settings
 @onready var quit_button : Button = $margin/vbox/center/menu/quit
 
+const SAVES_SCREEN = 'res://scenes/saves_screen.tscn'
+const SETTINGS_SCREEN = 'res://scenes/settings_screen.tscn'
+
 func _ready() -> void:
 	play_button.pressed.connect(on_button_pressed.bind('play'))
 	settings_button.pressed.connect(on_button_pressed.bind('settings'))
@@ -12,8 +15,8 @@ func _ready() -> void:
 func on_button_pressed(action : String) -> void:
 	match action:
 		'play':
-			get_tree().change_scene_to_file('res://scenes/saves_screen.tscn')
+			GameManager.change_scene(SAVES_SCREEN)
 		'settings':
-			get_tree().change_scene_to_file('res://scenes/settings_screen.tscn')
+			GameManager.change_scene(SETTINGS_SCREEN)
 		'quit':
 			get_tree().quit()

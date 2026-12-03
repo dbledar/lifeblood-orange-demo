@@ -1,13 +1,11 @@
 extends Control
 
-const TITLE_SCREEN = 'res://scenes/title_screen.tscn'
-
 @onready var window_type: OptionButton = $margin/vbox/window_type/window_options
 @onready var master_slider: HSlider = $margin/vbox/audio_rows/master/slider
 @onready var music_slider: HSlider = $margin/vbox/audio_rows/music/slider
 @onready var sfx_slider: HSlider = $margin/vbox/audio_rows/sfx/slider
 @onready var voice_slider: HSlider = $margin/vbox/audio_rows/voice/slider
-@onready var back_button: Button = $margin/vbox/back
+@onready var back_button: Button = $margin/vbox/footer/back
 
 
 func _ready() -> void:
@@ -65,11 +63,11 @@ func on_volume_changed(value: float, bus_name: StringName) -> void:
 
 func on_back_button_pressed() -> void:
 	'''Input detection for back button'''
-	get_tree().change_scene_to_file(TITLE_SCREEN)
+	GameManager.go_back()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	'''Allows going back to the title screen when pressing Escape'''
 	if event.is_action_pressed('ui_cancel'):
 		get_viewport().set_input_as_handled()
-		get_tree().change_scene_to_file(TITLE_SCREEN)
+		GameManager.go_back()
