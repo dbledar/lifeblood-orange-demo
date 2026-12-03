@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://vgidf5udpa60" path="res://scr/pause_menu.gd" id="1_n87rw"]
 
 [node name="pause" type="Control" unique_id=1298273507]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

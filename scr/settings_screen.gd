@@ -7,6 +7,8 @@ extends Control
 @onready var voice_slider: HSlider = $margin/vbox/audio_rows/voice/slider
 @onready var back_button: Button = $margin/vbox/footer/back
 
+signal back_requested
+
 
 func _ready() -> void:
 	window_type.add_item('Windowed', 0)
@@ -63,11 +65,11 @@ func on_volume_changed(value: float, bus_name: StringName) -> void:
 
 func on_back_button_pressed() -> void:
 	'''Input detection for back button'''
-	GameManager.go_back()
+	back_requested.emit()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	'''Allows going back to the title screen when pressing Escape'''
 	if event.is_action_pressed('ui_cancel'):
 		get_viewport().set_input_as_handled()
-		GameManager.go_back()
+		back_requested.emit()

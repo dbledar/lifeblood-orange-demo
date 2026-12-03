@@ -51,3 +51,11 @@ func save_audio_settings() -> void:
 		var error := config.save(SETTINGS_PATH)
 		if error != OK:
 			push_warning('Could not save audio settings.')
+
+
+func set_pause_low_pass(enabled: bool) -> void:
+	var music_bus_index := AudioServer.get_bus_index(&'Music')
+	if music_bus_index <= 0:
+		return
+
+	AudioServer.set_bus_effect_enabled(music_bus_index, 0, enabled)

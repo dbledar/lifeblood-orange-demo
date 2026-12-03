@@ -7,4 +7,5 @@ func _ready() -> void:
 	player.stream = load('res://assets/sound/mus_menu.ogg')
 	player.bus = &'Music'
 	add_child(player)
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	player.play()

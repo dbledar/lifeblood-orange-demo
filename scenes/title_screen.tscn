@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dcgj072ur40jp"]
 
 [ext_resource type="Script" uid="uid://dwff21i526ki2" path="res://scr/title_screen.gd" id="1_fgkus"]
+[ext_resource type="PackedScene" uid="uid://dm1tlm5ip3x6r" path="res://scenes/settings_screen.tscn" id="2_sa3yf"]
 
 [node name="title_screen" type="Control" unique_id=980796920]
 layout_mode = 3
@@ -53,4 +54,7 @@ layout_mode = 2
 
 [node name="version" type="Label" parent="margin/vbox/footer" unique_id=719334435]
 layout_mode = 2
-text = "Demo v0.3.1"
+text = "Demo v0.3.2"
+
+[node name="settings" parent="." unique_id=407964079 instance=ExtResource("2_sa3yf")]
+layout_mode = 1

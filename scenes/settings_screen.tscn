@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cp3heklqm3nr2" path="res://scr/settings_screen.gd" id="1_srqes"]
 
 [node name="settings" type="Control" unique_id=407964079]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,6 +11,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_srqes")
+
+[node name="background" type="ColorRect" parent="." unique_id=1023825853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.31431624, 0.3143161, 0.31431603, 1)
 
 [node name="margin" type="MarginContainer" parent="." unique_id=2092277914]
 layout_mode = 1
