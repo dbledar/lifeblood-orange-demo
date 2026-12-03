@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://vgidf5udpa60" path="res://scr/pause_menu.gd" id="1_n87rw"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_color = Color(0, 1, 0.35000014, 1)
+
 [node name="pause" type="Control" unique_id=1298273507]
 process_mode = 3
 layout_mode = 3
@@ -55,5 +58,27 @@ text = "Save Game"
 layout_mode = 2
 text = "Quit"
 
-[node name="footer" type="HBoxContainer" parent="margin/vbox" unique_id=690963558]
-layout_mode = 2
+[node name="save_message" type="Label" parent="." unique_id=1827464673]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 99.0
+grow_vertical = 0
+text = "Game saved!"
+label_settings = SubResource("LabelSettings_g4v7s")
+vertical_alignment = 2
+
+[node name="timer" type="Timer" parent="save_message" unique_id=1080479650]
+
+[node name="quit_confirmation" type="ConfirmationDialog" parent="." unique_id=1188845087]
+oversampling_override = 1.0
+title = ""
+position = Vector2i(300, 224)
+size = Vector2i(200, 200)
+unresizable = true
+borderless = true
+popup_wm_hint = true
+ok_button_text = "Quit"
+dialog_autowrap = true
