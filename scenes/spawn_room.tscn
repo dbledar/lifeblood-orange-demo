@@ -36,3 +36,11 @@ destination_spawn = &"spawn_point"
 [node name="transition_collision" type="CollisionShape2D" parent="transition_trigger" unique_id=1964674944]
 position = Vector2(6.5, -10)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="camera_bounds" type="Node2D" parent="." unique_id=2137224436]
+
+[node name="top_left" type="Marker2D" parent="camera_bounds" unique_id=1835630750]
+position = Vector2(-16, -368)
+
+[node name="bottom_right" type="Marker2D" parent="camera_bounds" unique_id=1152471896]
+position = Vector2(576, 16)

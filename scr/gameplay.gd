@@ -24,6 +24,7 @@ func _ready() -> void:
 
 	current_room = room_container.get_child(0) as Node2D
 	_connect_room_trigger(current_room)
+	_apply_room_camera_bounds(current_room)
 
 	var data: Dictionary = SaveManager.pending_save
 	if not data.is_empty():
@@ -38,6 +39,18 @@ func _process(delta: float) -> void:
 	since the last save was made.'''
 	session_playtime += delta
 	time_since_last_save += delta
+
+
+func _apply_room_camera_bounds(room: Node2D) -> void:
+	var top_left := room.get_node('camera_bounds/top_left')
+	var bottom_right := room.get_node('camera_bounds/bottom_right')
+	var camera := player.get_node('camera') as Camera2D
+
+	camera.limit_left = floori(top_left.global_position.x)
+	camera.limit_top = floori(top_left.global_position.y)
+	camera.limit_right = floori(bottom_right.global_position.x)
+	camera.limit_bottom = floori(bottom_right.global_position.y)
+	camera.reset_smoothing()
 
 
 func _connect_room_trigger(room: Node2D) -> void:
@@ -76,6 +89,7 @@ func _perform_room_transition(destination: String, spawn_name: StringName) -> vo
 
 	current_room.queue_free()
 	current_room = next_room
+	_apply_room_camera_bounds(current_room)
 
 
 func _on_settings_requested() -> void:
