@@ -6,6 +6,10 @@ extends CharacterBody2D
 @export var jump_cut := 5.0
 
 
+func _ready() -> void:
+	add_to_group('player')
+
+
 func _physics_process(delta: float) -> void:
 	'''Handles player movement'''
 	if not is_on_floor():

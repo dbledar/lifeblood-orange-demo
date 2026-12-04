@@ -37,7 +37,6 @@ func show_save_message() -> void:
 
 
 func show_quit_confirm(time_since_last_save: int) -> void:
-	print('Quit confirmation requested to be shown.')
 	quit_confirm.dialog_text = (
 		'Are you sure you want to quit?\nTime since last save: %s'
 		% format_play_time(time_since_last_save)
@@ -69,7 +68,6 @@ func on_save_pressed() -> void:
 
 
 func on_quit_pressed() -> void:
-	print('Quit requested')
 	quit_requested.emit()
 
 

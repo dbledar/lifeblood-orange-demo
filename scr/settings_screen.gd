@@ -11,6 +11,7 @@ signal back_requested
 
 
 func _ready() -> void:
+	'''Sets up the settings ui.'''
 	window_type.add_item('Windowed', 0)
 	window_type.add_item('Fullscreen', 1)
 	window_type.add_item('Borderless Windowed', 2)

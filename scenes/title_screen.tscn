@@ -54,7 +54,7 @@ layout_mode = 2
 
 [node name="version" type="Label" parent="margin/vbox/footer" unique_id=719334435]
 layout_mode = 2
-text = "Demo v0.3.3"
+text = "Demo v0.4"
 
 [node name="settings" parent="." unique_id=407964079 instance=ExtResource("2_sa3yf")]
 layout_mode = 1

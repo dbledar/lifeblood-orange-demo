@@ -3,12 +3,14 @@ extends Node2D
 @onready var pause_screen: Control = $pause_menus/pause
 @onready var settings_screen: Control = $pause_menus/settings
 @onready var player: CharacterBody2D = $player
+@onready var room_container: Node2D = $room_container
 
 var tools: Array = []
 var playtime_before_session := 0
 var session_playtime := 0.0
 var ending_reached := false
 var time_since_last_save := 0.0
+var current_room: Node2D
 
 
 func _ready() -> void:
@@ -20,6 +22,9 @@ func _ready() -> void:
 	pause_screen.quit_requested.connect(_on_quit_requested)
 	settings_screen.back_requested.connect(_on_settings_back_requested)
 
+	current_room = room_container.get_child(0) as Node2D
+	_connect_room_trigger(current_room)
+
 	var data: Dictionary = SaveManager.pending_save
 	if not data.is_empty():
 		player.position = data.get('player_position', player.position)
@@ -29,21 +34,64 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	'''Tracks the time the session has been played and the time
+	since the last save was made.'''
 	session_playtime += delta
 	time_since_last_save += delta
 
 
+func _connect_room_trigger(room: Node2D) -> void:
+	'''Connects the transition trigger Area2D object to room transition logic.'''
+	var trigger := room.get_node_or_null('transition_trigger')
+	if trigger == null:
+		push_warning('Room has no transition trigger.')
+		return
+
+	trigger.transition_requested.connect(_on_room_transition_requested)
+
+
+func _on_room_transition_requested(destination: String, spawn_name: StringName) -> void:
+	_perform_room_transition.call_deferred(destination, spawn_name)
+
+
+func _perform_room_transition(destination: String, spawn_name: StringName) -> void:
+	'''Reads the file saved in each transition trigger and the spawn point
+	position and loads them.'''
+	var packed_room := load(destination) as PackedScene
+	if packed_room == null:
+		push_error('Could not load room: ' + destination)
+		return
+
+	var next_room := packed_room.instantiate() as Node2D
+	room_container.add_child(next_room)
+
+	var spawn_point := next_room.get_node_or_null(str(spawn_name)) as Marker2D
+	if spawn_point == null:
+		push_error('Spawn point not found: ' + str(spawn_name))
+		next_room.queue_free()
+		return
+
+	player.global_position = spawn_point.global_position
+	_connect_room_trigger(next_room)
+
+	current_room.queue_free()
+	current_room = next_room
+
+
 func _on_settings_requested() -> void:
+	'''When settings is requested, show the settings screen.'''
 	pause_screen.visible = false
 	settings_screen.visible = true
 
 
 func _on_settings_back_requested() -> void:
+	'''When the back button is pressed in settings, hide the settings screen.'''
 	pause_screen.visible = true
 	settings_screen.visible = false
 
 
 func _on_save_requested() -> void:
+	'''When a save is requested, save the game'''
 	var total_playtime := playtime_before_session + int(session_playtime)
 	var room_path := get_tree().current_scene.scene_file_path
 

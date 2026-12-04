@@ -18,6 +18,7 @@ func _ready() -> void:
 
 
 func on_button_pressed(action: String) -> void:
+	'''Uses match case to determine which button was pressed.'''
 	match action:
 		'play':
 			GameManager.change_scene(SAVES_SCREEN)
