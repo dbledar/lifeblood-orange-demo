@@ -15,19 +15,24 @@ signal lives_depleted
 @export var shotgun_horizontal_bias := 1.0
 @export var grapple_range := 1000.0
 @export var grapple_pull_speed := 500.0
-@export var grapple_swing_acceleration := 1000.0
-@export var grapple_damping := 0.995
+@export var grapple_duration := 0.5
+@export var grapple_color := Color(1.0, 0.55, 0.1)
+@export var grapple_indicator_rad := 5.0
+@export var grapple_indicator_off := Vector2(24.0, -22.0)
 
 var lives := 5
 var ammo := 2
 var grapple_point := Vector2.ZERO
 var grapple_attached := false
+var grapple_enemy: CharacterBody2D
+var grapple_durability = 0.5
 
 
 func _ready() -> void:
 	add_to_group('player')
 	lives = max_lives
 	ammo = shotgun_ammo
+	grapple_durability = grapple_duration
 
 
 func _physics_process(delta: float) -> void:
@@ -40,9 +45,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * gravity_scale * delta
 
 	if grapple_attached and Input.is_action_pressed('grapple'):
-		_apply_grapple_controls(delta)
+		if is_instance_valid(grapple_enemy) or grapple_durability > 0.0 or is_on_floor():
+			_grapple_controls(delta)
 	else:
 		grapple_attached = false
+		grapple_enemy = null
 		var direction := Input.get_axis('move_left', 'move_right')
 		if direction != 0.0:
 			velocity.x = move_toward(velocity.x, direction * speed, 1600.0 * delta)
@@ -56,9 +63,11 @@ func _physics_process(delta: float) -> void:
 			velocity.y = jump_velocity
 
 	move_and_slide()
+	queue_redraw()
 
 	if is_on_floor():
 		ammo = shotgun_ammo
+		grapple_durability = grapple_duration
 
 	if Input.is_action_just_pressed('fire_shotgun'):
 		_fire_shotgun()
@@ -100,6 +109,7 @@ func _fire_shotgun() -> void:
 
 func _fire_grapple() -> void:
 	grapple_attached = false
+	grapple_enemy = null
 	var aim := _aim_direction()
 	var query := PhysicsRayQueryParameters2D.create(
 		global_position,
@@ -116,25 +126,51 @@ func _fire_grapple() -> void:
 	grapple_attached = true
 
 
-func _apply_grapple_controls(delta: float) -> void:
-	var rope := global_position - grapple_point
-	var distance := maxf(rope.length(), 1.0)
-	var rope_direction := rope / distance
-	var tangent := Vector2(-rope_direction.y, rope_direction.x)
+func _grapple_controls(delta) -> void:
+	if is_instance_valid(grapple_enemy):
+		var direction_to_player := (global_position - grapple_enemy.global_position).normalized()
+		grapple_enemy.velocity = direction_to_player * grapple_pull_speed
+		return
 
-	var swing_input := Input.get_axis('move_left', 'move_right')
-	velocity += tangent * swing_input * grapple_swing_acceleration * delta
+	var direction_to_hook := grapple_point - global_position
+	if direction_to_hook.length_squared() < 1.0:
+		return
 
-	var pull_input := Input.get_axis('jump', 'repel')
-	velocity += -rope_direction * pull_input * grapple_pull_speed * delta
+	velocity = direction_to_hook.normalized() * grapple_pull_speed
+	grapple_durability = maxf(grapple_durability - delta, 0.0)
 
-	velocity *= grapple_damping
-	move_and_slide()
 
-	var new_rope := global_position - grapple_point
-	if new_rope.length_squared() > 0.001:
-		var normal := new_rope.normalized()
-		velocity -= normal * velocity.dot(normal)
+func _draw() -> void:
+	var grapple_in_use := (
+		grapple_attached and Input.is_action_pressed('grapple') and grapple_durability != 0.0
+	)
+
+	if not grapple_in_use:
+		return
+
+	draw_line(Vector2.ZERO, to_local(grapple_point), grapple_color, 1.5, true)
+	draw_arc(
+		grapple_indicator_off,
+		grapple_indicator_rad,
+		0.0,
+		TAU,
+		32,
+		Color(0.25, 0.25, 0.25, 0.8),
+		1.5,
+		true,
+	)
+
+	var durability_ratio := clampf(grapple_durability / grapple_duration, 0.0, 1.0)
+	draw_arc(
+		grapple_indicator_off,
+		grapple_indicator_rad,
+		-PI / 2.0,
+		-PI / 2.0 + TAU * durability_ratio,
+		32,
+		grapple_color,
+		1.5,
+		true,
+	)
 
 
 func lose_life() -> void:
