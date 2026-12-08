@@ -55,12 +55,14 @@ func _apply_room_camera_bounds(room: Node2D) -> void:
 
 func _connect_room_trigger(room: Node2D) -> void:
 	'''Connects the transition trigger Area2D object to room transition logic.'''
-	var trigger := room.get_node_or_null('transition_trigger')
-	if trigger == null:
+	var triggers := room.find_children('transition_trigger*', 'Area2D', true, false)
+	if triggers.is_empty():
 		push_warning('Room has no transition trigger.')
 		return
 
-	trigger.transition_requested.connect(_on_room_transition_requested)
+	for trigger in triggers:
+		if trigger.has_signal('transition_requested'):
+			trigger.connect('transition_requested', _on_room_transition_requested)
 
 
 func _on_room_transition_requested(destination: String, spawn_name: StringName) -> void:
@@ -85,6 +87,7 @@ func _perform_room_transition(destination: String, spawn_name: StringName) -> vo
 		return
 
 	player.global_position = spawn_point.global_position
+	player.velocity = Vector2.ZERO
 	_connect_room_trigger(next_room)
 
 	current_room.queue_free()

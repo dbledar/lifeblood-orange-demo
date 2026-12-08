@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://doc3vr0plrb5u"]
 
 [ext_resource type="Script" uid="uid://hhl7tl3rhpb6" path="res://scr/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://c1i6dn1bn8n6j" path="res://assets/sound/snd_jump.ogg" id="2_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://c3o43g3asjasp" path="res://assets/sound/snd_footstep.ogg" id="3_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://ds547t0wrlnbp" path="res://assets/sound/snd_grapple_fire.ogg" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://yjdwq2ffgjc3" path="res://assets/sound/snd_gun_shoot.ogg" id="5_smehm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(32, 64)
@@ -18,3 +22,22 @@ shape = SubResource("RectangleShape2D_g2els")
 [node name="camera" type="Camera2D" parent="." unique_id=492522821]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
+
+[node name="sfx" type="Node2D" parent="." unique_id=516902482]
+
+[node name="jump" type="AudioStreamPlayer2D" parent="sfx" unique_id=797723176]
+stream = ExtResource("2_qlg0r")
+bus = &"SFX"
+
+[node name="grapple_fire" type="AudioStreamPlayer2D" parent="sfx" unique_id=219011753]
+stream = ExtResource("4_fjrip")
+volume_db = 5.832
+bus = &"SFX"
+
+[node name="shotgun_fire" type="AudioStreamPlayer2D" parent="sfx" unique_id=728834786]
+stream = ExtResource("5_smehm")
+volume_db = -2.916
+bus = &"SFX"
+
+[node name="footsteps" type="AudioStreamPlayer2D" parent="sfx" unique_id=689556119]
+stream = ExtResource("3_tuyoq")

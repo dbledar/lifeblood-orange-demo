@@ -1,0 +1,91 @@
+[gd_scene format=4 uid="uid://41tdx02ph2fn"]
+
+[ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_st5w2"]
+[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scenes/transition_trigger.gd" id="2_yvkwi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kayp2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ay3xj"]
+texture = ExtResource("1_st5w2")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_y3lci"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_kayp2")
+sources/0 = SubResource("TileSetAtlasSource_ay3xj")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(20, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(16, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_st5w2"]
+size = Vector2(80, 20)
+
+[node name="open_room" type="Node2D" unique_id=637748529]
+position = Vector2(101, 0)
+
+[node name="tilemap" type="TileMapLayer" parent="." unique_id=486975867]
+position = Vector2(2, 0)
+tile_map_data = PackedByteArray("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")
+tile_set = SubResource("TileSet_y3lci")
+
+[node name="spawn_point_spawn" type="Marker2D" parent="." unique_id=254778816]
+position = Vector2(20, 0)
+
+[node name="spawn_point_hall" type="Marker2D" parent="." unique_id=1785360132]
+position = Vector2(682, 144)
+
+[node name="spawn_point_grapple" type="Marker2D" parent="." unique_id=47300278]
+position = Vector2(671, -256)
+
+[node name="spawn_point_vertical" type="Marker2D" parent="." unique_id=515780946]
+position = Vector2(426, -311)
+
+[node name="transition_trigger_spawn" type="Area2D" parent="." unique_id=563359829]
+script = ExtResource("2_yvkwi")
+destination_room = "uid://b5i1pcre7pgir"
+destination_spawn = &"spawn_point"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transition_trigger_spawn" unique_id=2073993415]
+position = Vector2(-24, -40)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="transition_trigger_hall" type="Area2D" parent="." unique_id=938910929]
+position = Vector2(146, 0)
+script = ExtResource("2_yvkwi")
+destination_room = "uid://2oid10xoejxn"
+destination_spawn = &"spawn_point_open"
+
+[node name="transition_collision" type="CollisionShape2D" parent="transition_trigger_hall" unique_id=279781681]
+position = Vector2(584, 104)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="transition_trigger_grapple" type="Area2D" parent="." unique_id=807921417]
+position = Vector2(146, 0)
+script = ExtResource("2_yvkwi")
+destination_room = "uid://b5i1pcre7pgir"
+destination_spawn = &"spawn_point_open"
+
+[node name="transition_collision" type="CollisionShape2D" parent="transition_trigger_grapple" unique_id=1071391679]
+position = Vector2(584, -296)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="transition_trigger_vertical" type="Area2D" parent="." unique_id=883993581]
+script = ExtResource("2_yvkwi")
+destination_room = "uid://b5i1pcre7pgir"
+destination_spawn = &"spawn_point_open"
+
+[node name="transition_collision" type="CollisionShape2D" parent="transition_trigger_vertical" unique_id=226544428]
+position = Vector2(424, -378)
+shape = SubResource("RectangleShape2D_st5w2")
+
+[node name="camera_bounds" type="Node2D" parent="." unique_id=1824626240]
+
+[node name="top_left" type="Marker2D" parent="camera_bounds" unique_id=957729602]
+position = Vector2(-16, -368)
+
+[node name="bottom_right" type="Marker2D" parent="camera_bounds" unique_id=414463866]
+position = Vector2(738, 160)

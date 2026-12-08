@@ -15,3 +15,4 @@ func _on_body_entered(body: Node2D) -> void:
 	emit a transition request.'''
 	if body.is_in_group('player'):
 		transition_requested.emit(destination_room, destination_spawn)
+		print(get_parent().name, '/', name, ' -> ', destination_room, ' at ', destination_spawn)

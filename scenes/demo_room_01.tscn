@@ -25,7 +25,7 @@ tile_map_data = PackedByteArray("AAD//+n/AAAAAAAAAAD//+r/AAAAAAAAAAD//+v/AAAAAAA
 tile_set = SubResource("TileSet_y3lci")
 
 [node name="spawn_point" type="Marker2D" parent="." unique_id=254778816]
-position = Vector2(40, 0)
+position = Vector2(20, 0)
 
 [node name="transition_trigger" type="Area2D" parent="." unique_id=398932100]
 script = ExtResource("2_ay3xj")
@@ -33,7 +33,7 @@ destination_room = "uid://b5i1pcre7pgir"
 destination_spawn = &"spawn_point"
 
 [node name="transition_collision" type="CollisionShape2D" parent="transition_trigger" unique_id=86682078]
-position = Vector2(-8, -40)
+position = Vector2(-24, -40)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="camera_bounds" type="Node2D" parent="." unique_id=1824626240]

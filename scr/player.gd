@@ -20,12 +20,20 @@ signal lives_depleted
 @export var grapple_indicator_rad := 5.0
 @export var grapple_indicator_off := Vector2(24.0, -22.0)
 
+@export var footstep_interval := 0.25
+
+@onready var jump_sfx: AudioStreamPlayer2D = $sfx/jump
+@onready var footstep_sfx: AudioStreamPlayer2D = $sfx/footsteps
+@onready var grapple_sfx: AudioStreamPlayer2D = $sfx/grapple_fire
+@onready var shotgun_sfx: AudioStreamPlayer2D = $sfx/shotgun_fire
+
 var lives := 5
 var ammo := 2
 var grapple_point := Vector2.ZERO
 var grapple_attached := false
 var grapple_enemy: CharacterBody2D
 var grapple_durability = 0.5
+var footstep_timer := 0.0
 
 
 func _ready() -> void:
@@ -37,6 +45,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	'''Handles player movement'''
+
+	if Input.is_action_just_pressed('jump') and is_on_floor():
+		jump_sfx.play()
 
 	if not is_on_floor():
 		var gravity_scale := 1.0
@@ -64,6 +75,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	queue_redraw()
+	_update_footsteps(delta)
 
 	if is_on_floor():
 		ammo = shotgun_ammo
@@ -88,6 +100,7 @@ func _fire_shotgun() -> void:
 		return
 
 	ammo -= 1
+	shotgun_sfx.play()
 	var aim := _aim_direction()
 	var query := PhysicsRayQueryParameters2D.create(
 		global_position,
@@ -124,6 +137,8 @@ func _fire_grapple() -> void:
 
 	grapple_point = hit['position']
 	grapple_attached = true
+	if grapple_durability > 0.0:
+		grapple_sfx.play()
 
 
 func _grapple_controls(delta) -> void:
@@ -171,6 +186,20 @@ func _draw() -> void:
 		1.5,
 		true,
 	)
+
+
+func _update_footsteps(delta: float) -> void:
+	var is_walking := is_on_floor() and absf(velocity.x) > 10.0
+
+	if not is_walking:
+		footstep_timer = 0.0
+		return
+
+	footstep_timer -= delta
+	if footstep_timer <= 0.0:
+		footstep_sfx.pitch_scale = randf_range(0.9, 0.85)
+		footstep_sfx.play()
+		footstep_timer = footstep_interval
 
 
 func lose_life() -> void:
