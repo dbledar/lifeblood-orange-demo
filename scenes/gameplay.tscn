@@ -22,3 +22,6 @@ position = Vector2(21, -33)
 [node name="room_container" type="Node2D" parent="." unique_id=157845162]
 
 [node name="spawn_room" parent="room_container" unique_id=2090097909 instance=ExtResource("5_din8e")]
+
+[node name="interact_dialog" type="AcceptDialog" parent="." unique_id=894240913]
+borderless = true

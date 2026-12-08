@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://4chokri6ncqr"]
 
 [ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_csgcf"]
-[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scenes/transition_trigger.gd" id="2_ay3xj"]
+[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scr/transition_trigger.gd" id="2_ay3xj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kayp2"]
 

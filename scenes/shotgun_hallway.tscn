@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://2oid10xoejxn"]
 
 [ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_bdbs4"]
-[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scenes/transition_trigger.gd" id="2_f58yl"]
+[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scr/transition_trigger.gd" id="2_f58yl"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kayp2"]
 
@@ -18,6 +18,12 @@ sources/0 = SubResource("TileSetAtlasSource_ay3xj")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(20, 80)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(96, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(20, 80)
+
 [node name="shotgun_hall" type="Node2D" unique_id=637748529]
 
 [node name="tilemap" type="TileMapLayer" parent="." unique_id=486975867]
@@ -27,6 +33,12 @@ tile_set = SubResource("TileSet_y3lci")
 [node name="spawn_point_open" type="Marker2D" parent="." unique_id=254778816]
 position = Vector2(20, 0)
 
+[node name="spawn_point_armory" type="Marker2D" parent="." unique_id=590471314]
+position = Vector2(673, -60)
+
+[node name="spawn_point_exit_hall" type="Marker2D" parent="." unique_id=830625780]
+position = Vector2(1090, 0)
+
 [node name="transition_trigger_open" type="Area2D" parent="." unique_id=398932100]
 script = ExtResource("2_f58yl")
 destination_room = "uid://41tdx02ph2fn"
@@ -35,6 +47,23 @@ destination_spawn = &"spawn_point_hall"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="transition_trigger_open" unique_id=318600447]
 position = Vector2(-26, -40)
 shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="transition_trigger_armory" type="Area2D" parent="." unique_id=104056929]
+script = ExtResource("2_f58yl")
+destination_room = "uid://de1t4x2664l7o"
+destination_spawn = &"spawn_point_hall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transition_trigger_armory" unique_id=1958907311]
+position = Vector2(672, 26)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="transition_trigger_exit_room" type="Area2D" parent="." unique_id=810531579]
+script = ExtResource("2_f58yl")
+destination_spawn = &"spawn_point_hall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transition_trigger_exit_room" unique_id=239747966]
+position = Vector2(1146, -40)
+shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="camera_bounds" type="Node2D" parent="." unique_id=1824626240]
 

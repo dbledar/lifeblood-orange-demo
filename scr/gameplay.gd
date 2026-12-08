@@ -4,6 +4,9 @@ extends Node2D
 @onready var settings_screen: Control = $pause_menus/settings
 @onready var player: CharacterBody2D = $player
 @onready var room_container: Node2D = $room_container
+@onready var interact_dialog: AcceptDialog = $interact_dialog
+
+const GAMEPLAY_SCENE = 'res://scenes/gameplay.tscn'
 
 var tools: Array = []
 var playtime_before_session := 0
@@ -23,15 +26,32 @@ func _ready() -> void:
 	settings_screen.back_requested.connect(_on_settings_back_requested)
 
 	current_room = room_container.get_child(0) as Node2D
-	_connect_room_trigger(current_room)
-	_apply_room_camera_bounds(current_room)
 
 	var data: Dictionary = SaveManager.pending_save
 	if not data.is_empty():
-		player.position = data.get('player_position', player.position)
 		tools = data.get('tools', [])
 		playtime_before_session = int(data.get('play_time_seconds', 0))
 		ending_reached = bool(data.get('ending_reached', false))
+
+		var saved_room_path := str(data.get('room_path', ''))
+		if not saved_room_path.is_empty():
+			_load_saved_room(saved_room_path)
+
+		player.global_position = data.get('player_position', player.global_position)
+
+	_connect_room_trigger(current_room)
+	_apply_room_camera_bounds(current_room)
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed('ui_cancel') and not event.is_echo():
+		if get_tree().paused:
+			return
+
+		get_viewport().set_input_as_handled()
+		get_tree().paused = true
+		AudioSettings.set_pause_low_pass(true)
+		pause_screen.visible = true
 
 
 func _process(delta: float) -> void:
@@ -65,8 +85,46 @@ func _connect_room_trigger(room: Node2D) -> void:
 			trigger.connect('transition_requested', _on_room_transition_requested)
 
 
+func _load_saved_room(room_path: String) -> void:
+	var packed_room := load(room_path) as PackedScene
+	if packed_room == null:
+		push_warning('Could not load saved room: ' + room_path)
+		return
+
+	var saved_room := packed_room.instantiate() as Node2D
+	if saved_room == null:
+		push_warning('Saved room root must be a Node2d: ' + room_path)
+		return
+
+	room_container.add_child(saved_room)
+	if is_instance_valid(current_room):
+		current_room.queue_free()
+
+	current_room = saved_room
+
+
 func _on_room_transition_requested(destination: String, spawn_name: StringName) -> void:
 	_perform_room_transition.call_deferred(destination, spawn_name)
+
+
+func _on_save_requested() -> void:
+	save_game()
+
+
+func _on_settings_back_requested() -> void:
+	'''When the back button is pressed in settings, hide the settings screen.'''
+	pause_screen.visible = true
+	settings_screen.visible = false
+
+
+func _on_settings_requested() -> void:
+	'''When settings is requested, show the settings screen.'''
+	pause_screen.visible = false
+	settings_screen.visible = true
+
+
+func _on_quit_requested() -> void:
+	pause_screen.show_quit_confirm(int(time_since_last_save))
 
 
 func _perform_room_transition(destination: String, spawn_name: StringName) -> void:
@@ -87,7 +145,6 @@ func _perform_room_transition(destination: String, spawn_name: StringName) -> vo
 		return
 
 	player.global_position = spawn_point.global_position
-	player.velocity = Vector2.ZERO
 	_connect_room_trigger(next_room)
 
 	current_room.queue_free()
@@ -95,26 +152,22 @@ func _perform_room_transition(destination: String, spawn_name: StringName) -> vo
 	_apply_room_camera_bounds(current_room)
 
 
-func _on_settings_requested() -> void:
-	'''When settings is requested, show the settings screen.'''
-	pause_screen.visible = false
-	settings_screen.visible = true
+func add_tool(tool_id: String) -> bool:
+	if tools.has(tool_id):
+		return false
+
+	tools.append(tool_id)
+	return true
 
 
-func _on_settings_back_requested() -> void:
-	'''When the back button is pressed in settings, hide the settings screen.'''
-	pause_screen.visible = true
-	settings_screen.visible = false
-
-
-func _on_save_requested() -> void:
+func save_game() -> void:
 	'''When a save is requested, save the game'''
 	var total_playtime := playtime_before_session + int(session_playtime)
-	var room_path := get_tree().current_scene.scene_file_path
 
 	var error = SaveManager.save_progress(
-		room_path,
-		player.position,
+		GAMEPLAY_SCENE,
+		current_room.scene_file_path,
+		player.global_position,
 		tools,
 		total_playtime,
 		ending_reached,
@@ -127,16 +180,7 @@ func _on_save_requested() -> void:
 		push_warning('Could not save progress.')
 
 
-func _on_quit_requested() -> void:
-	pause_screen.show_quit_confirm(int(time_since_last_save))
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed('ui_cancel') and not event.is_echo():
-		if get_tree().paused:
-			return
-
-		get_viewport().set_input_as_handled()
-		get_tree().paused = true
-		AudioSettings.set_pause_low_pass(true)
-		pause_screen.visible = true
+func show_interact_dialog(title: String, message: String) -> void:
+	interact_dialog.title = title
+	interact_dialog.dialog_text = message
+	interact_dialog.popup_centered()

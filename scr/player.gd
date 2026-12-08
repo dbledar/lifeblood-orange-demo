@@ -26,6 +26,7 @@ signal lives_depleted
 @onready var grapple_sfx: AudioStreamPlayer2D = $sfx/grapple_fire
 @onready var shotgun_sfx: AudioStreamPlayer2D = $sfx/shotgun_fire
 @onready var shotgun: Node2D = $shotgun
+@onready var interact_range: Area2D = $interact_range
 
 var lives := 5
 var ammo := 2
@@ -37,6 +38,7 @@ var footstep_timer := 0.0
 var shotgun_bullet_time := 0.0
 var shotgun_bullet_start := Vector2.ZERO
 var shotgun_bullet_end := Vector2.ZERO
+var nearby_interactables: Array[Area2D] = []
 
 
 func _ready() -> void:
@@ -44,6 +46,9 @@ func _ready() -> void:
 	lives = max_lives
 	ammo = shotgun_ammo
 	grapple_durability = grapple_duration
+
+	interact_range.area_entered.connect(_on_interact_range_entered)
+	interact_range.area_exited.connect(_on_interact_range_exited)
 
 
 func _physics_process(delta: float) -> void:
@@ -92,6 +97,35 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed('grapple'):
 		_fire_grapple()
+
+	if Input.is_action_just_pressed('interact'):
+		_try_interact()
+
+
+func _on_interact_range_entered(area: Area2D) -> void:
+	if area.has_method('interact') and not nearby_interactables.has(area):
+		nearby_interactables.append(area)
+
+
+func _on_interact_range_exited(area: Area2D) -> void:
+	nearby_interactables.erase(area)
+
+
+func _try_interact() -> void:
+	var closest: Area2D = null
+	var closest_distance := INF
+
+	for interactable in nearby_interactables:
+		if not is_instance_valid(interactable):
+			continue
+
+		var distance := global_position.distance_squared_to(interactable.global_position)
+		if distance < closest_distance:
+			closest = interactable
+			closest_distance = distance
+
+	if closest != null:
+		closest.interact(self)
 
 
 func _aim_direction() -> Vector2:
