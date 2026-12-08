@@ -41,3 +41,16 @@ bus = &"SFX"
 
 [node name="footsteps" type="AudioStreamPlayer2D" parent="sfx" unique_id=689556119]
 stream = ExtResource("3_tuyoq")
+
+[node name="shotgun" type="Node2D" parent="." unique_id=1710177847]
+
+[node name="shotgun_barrel" type="ColorRect" parent="shotgun" unique_id=2054296044]
+offset_right = 50.0
+offset_bottom = 8.0
+color = Color(0.28772175, 0.13864294, 0.017612197, 1)
+
+[node name="shotgun_stock" type="ColorRect" parent="shotgun" unique_id=371147281]
+offset_right = 8.0
+offset_bottom = 14.0
+rotation = 0.39618975
+color = Color(0.11, 0.11, 0.11, 1)

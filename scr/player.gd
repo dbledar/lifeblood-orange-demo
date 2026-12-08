@@ -19,13 +19,13 @@ signal lives_depleted
 @export var grapple_color := Color(1.0, 0.55, 0.1)
 @export var grapple_indicator_rad := 5.0
 @export var grapple_indicator_off := Vector2(24.0, -22.0)
-
 @export var footstep_interval := 0.25
 
 @onready var jump_sfx: AudioStreamPlayer2D = $sfx/jump
 @onready var footstep_sfx: AudioStreamPlayer2D = $sfx/footsteps
 @onready var grapple_sfx: AudioStreamPlayer2D = $sfx/grapple_fire
 @onready var shotgun_sfx: AudioStreamPlayer2D = $sfx/shotgun_fire
+@onready var shotgun: Node2D = $shotgun
 
 var lives := 5
 var ammo := 2
@@ -34,6 +34,9 @@ var grapple_attached := false
 var grapple_enemy: CharacterBody2D
 var grapple_durability = 0.5
 var footstep_timer := 0.0
+var shotgun_bullet_time := 0.0
+var shotgun_bullet_start := Vector2.ZERO
+var shotgun_bullet_end := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -74,8 +77,11 @@ func _physics_process(delta: float) -> void:
 			velocity.y = jump_velocity
 
 	move_and_slide()
+	shotgun_bullet_time = maxf(shotgun_bullet_time - delta, 0.0)
 	queue_redraw()
 	_update_footsteps(delta)
+	shotgun.rotation = _aim_direction().angle()
+	shotgun.scale.y = -1.0 if _aim_direction().x < 0.0 else 1.0
 
 	if is_on_floor():
 		ammo = shotgun_ammo
@@ -109,6 +115,9 @@ func _fire_shotgun() -> void:
 	query.exclude = [get_rid()]
 	query.collide_with_areas = false
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	shotgun_bullet_start = global_position
+	shotgun_bullet_end = hit.get('position', global_position + aim * shotgun_range)
+	shotgun_bullet_time = 0.33
 
 	if not is_on_floor():
 		var blast_direction := Vector2(-aim.x, -aim.y).normalized()
@@ -159,6 +168,17 @@ func _draw() -> void:
 	var grapple_in_use := (
 		grapple_attached and Input.is_action_pressed('grapple') and grapple_durability != 0.0
 	)
+
+	if shotgun_bullet_time > 0.0:
+		var fade := shotgun_bullet_time / 0.33
+		var line_color := Color(0.786, 0.552, 0.0, fade)
+		draw_line(
+			to_local(shotgun_bullet_start),
+			to_local(shotgun_bullet_end),
+			line_color,
+			4.0,
+			true,
+		)
 
 	if not grapple_in_use:
 		return
