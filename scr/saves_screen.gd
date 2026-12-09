@@ -1,6 +1,6 @@
 extends Control
 
-const TITLE_SCREEN = 'res://scenes/title_screen.tscn'
+const TITLE_SCREEN = 'res://scenes/menus/title_screen.tscn'
 const GAMEPLAY_SCENE = 'res://scenes/gameplay.tscn'
 
 @onready var back_button: Button = $margin/layout/footer/back

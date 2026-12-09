@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_8w3vf"]
 [ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scr/transition_trigger.gd" id="2_4cpai"]
-[ext_resource type="PackedScene" uid="uid://u336jxfeowh1" path="res://scenes/note.tscn" id="3_k0awt"]
+[ext_resource type="PackedScene" uid="uid://u336jxfeowh1" path="res://scenes/interactables/spawn_note.tscn" id="3_k0awt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8w3vf"]
 
@@ -47,4 +47,4 @@ position = Vector2(-16, -304)
 position = Vector2(576, 16)
 
 [node name="note" parent="." unique_id=244955685 instance=ExtResource("3_k0awt")]
-position = Vector2(326, -37)
+position = Vector2(389, -42)

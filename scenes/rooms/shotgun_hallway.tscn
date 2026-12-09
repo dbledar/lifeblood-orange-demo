@@ -1,12 +1,13 @@
 [gd_scene format=4 uid="uid://2oid10xoejxn"]
 
-[ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_bdbs4"]
-[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scr/transition_trigger.gd" id="2_f58yl"]
+[ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_t5bha"]
+[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scr/transition_trigger.gd" id="2_4j1jr"]
+[ext_resource type="PackedScene" uid="uid://1h6as01ha7wi" path="res://scenes/interactables/hall_note.tscn" id="3_4j1jr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kayp2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ay3xj"]
-texture = ExtResource("1_bdbs4")
+texture = ExtResource("1_t5bha")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
@@ -40,7 +41,7 @@ position = Vector2(673, -60)
 position = Vector2(1090, 0)
 
 [node name="transition_trigger_open" type="Area2D" parent="." unique_id=398932100]
-script = ExtResource("2_f58yl")
+script = ExtResource("2_4j1jr")
 destination_room = "uid://41tdx02ph2fn"
 destination_spawn = &"spawn_point_hall"
 
@@ -49,7 +50,7 @@ position = Vector2(-26, -40)
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="transition_trigger_armory" type="Area2D" parent="." unique_id=104056929]
-script = ExtResource("2_f58yl")
+script = ExtResource("2_4j1jr")
 destination_room = "uid://de1t4x2664l7o"
 destination_spawn = &"spawn_point_hall"
 
@@ -58,7 +59,8 @@ position = Vector2(672, 26)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="transition_trigger_exit_room" type="Area2D" parent="." unique_id=810531579]
-script = ExtResource("2_f58yl")
+script = ExtResource("2_4j1jr")
+destination_room = "uid://c00aqjymstvyr"
 destination_spawn = &"spawn_point_hall"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="transition_trigger_exit_room" unique_id=239747966]
@@ -72,3 +74,6 @@ position = Vector2(-16, -320)
 
 [node name="bottom_right" type="Marker2D" parent="camera_bounds" unique_id=414463866]
 position = Vector2(1136, 16)
+
+[node name="note" parent="." unique_id=244955685 instance=ExtResource("3_4j1jr")]
+position = Vector2(19, -251)

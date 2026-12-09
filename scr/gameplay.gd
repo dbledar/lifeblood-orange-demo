@@ -39,8 +39,9 @@ func _ready() -> void:
 
 		player.global_position = data.get('player_position', player.global_position)
 
-	_connect_room_trigger(current_room)
 	_apply_room_camera_bounds(current_room)
+	_connect_room_trigger(current_room)
+	_remove_collected_tool_pickup(current_room)
 
 
 func _input(event: InputEvent) -> void:
@@ -150,6 +151,22 @@ func _perform_room_transition(destination: String, spawn_name: StringName) -> vo
 	current_room.queue_free()
 	current_room = next_room
 	_apply_room_camera_bounds(current_room)
+	_remove_collected_tool_pickup(current_room)
+
+
+func _remove_collected_tool_pickup(room: Node2D) -> void:
+	var interactables := room.find_children('*', 'Area2D', true, false)
+	for interactable in interactables:
+		if not interactable.has_method('interact'):
+			continue
+
+		if interactable.get('interaction_type') != 'Tool':
+			continue
+
+		var tool_id: String = interactable.get('tool_id')
+		if tools.has(tool_id):
+			interactable.get_parent().visible = false
+			interactable.queue_free()
 
 
 func add_tool(tool_id: String) -> bool:

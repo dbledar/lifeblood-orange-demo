@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcgj072ur40jp"]
 
-[ext_resource type="Script" uid="uid://dwff21i526ki2" path="res://scr/title_screen.gd" id="1_fgkus"]
-[ext_resource type="PackedScene" uid="uid://dm1tlm5ip3x6r" path="res://scenes/settings_screen.tscn" id="2_sa3yf"]
+[ext_resource type="Script" uid="uid://dwff21i526ki2" path="res://scr/title_screen.gd" id="1_eqhve"]
+[ext_resource type="PackedScene" uid="uid://dm1tlm5ip3x6r" path="res://scenes/menus/settings_screen.tscn" id="2_yx444"]
 
 [node name="title_screen" type="Control" unique_id=980796920]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_fgkus")
+script = ExtResource("1_eqhve")
 
 [node name="margin" type="MarginContainer" parent="." unique_id=1593202593]
 layout_mode = 1
@@ -54,7 +54,7 @@ layout_mode = 2
 
 [node name="version" type="Label" parent="margin/vbox/footer" unique_id=719334435]
 layout_mode = 2
-text = "Demo v0.5.3"
+text = "Demo v0.5.4"
 
-[node name="settings" parent="." unique_id=407964079 instance=ExtResource("2_sa3yf")]
+[node name="settings" parent="." unique_id=407964079 instance=ExtResource("2_yx444")]
 layout_mode = 1

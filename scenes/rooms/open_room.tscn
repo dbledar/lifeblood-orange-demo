@@ -1,12 +1,13 @@
 [gd_scene format=4 uid="uid://41tdx02ph2fn"]
 
-[ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_st5w2"]
-[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scr/transition_trigger.gd" id="2_yvkwi"]
+[ext_resource type="Texture2D" uid="uid://o21em57gf4ki" path="res://assets/images/sprites/floor.png" id="1_a3n55"]
+[ext_resource type="Script" uid="uid://cda647mcdvh0e" path="res://scr/transition_trigger.gd" id="2_ehjly"]
+[ext_resource type="PackedScene" uid="uid://ddw3wxtgmenso" path="res://scenes/interactables/open_note.tscn" id="3_a3n55"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kayp2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ay3xj"]
-texture = ExtResource("1_st5w2")
+texture = ExtResource("1_a3n55")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
@@ -45,7 +46,7 @@ position = Vector2(671, -256)
 position = Vector2(426, -311)
 
 [node name="transition_trigger_spawn" type="Area2D" parent="." unique_id=563359829]
-script = ExtResource("2_yvkwi")
+script = ExtResource("2_ehjly")
 destination_room = "uid://b5i1pcre7pgir"
 destination_spawn = &"spawn_point"
 
@@ -55,7 +56,7 @@ shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="transition_trigger_hall" type="Area2D" parent="." unique_id=938910929]
 position = Vector2(146, 0)
-script = ExtResource("2_yvkwi")
+script = ExtResource("2_ehjly")
 destination_room = "uid://2oid10xoejxn"
 destination_spawn = &"spawn_point_open"
 
@@ -65,7 +66,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="transition_trigger_grapple" type="Area2D" parent="." unique_id=807921417]
 position = Vector2(146, 0)
-script = ExtResource("2_yvkwi")
+script = ExtResource("2_ehjly")
 destination_room = "uid://b5i1pcre7pgir"
 destination_spawn = &"spawn_point_open"
 
@@ -74,7 +75,7 @@ position = Vector2(600, -296)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="transition_trigger_vertical" type="Area2D" parent="." unique_id=883993581]
-script = ExtResource("2_yvkwi")
+script = ExtResource("2_ehjly")
 destination_room = "uid://b5i1pcre7pgir"
 destination_spawn = &"spawn_point_open"
 
@@ -89,3 +90,6 @@ position = Vector2(-16, -368)
 
 [node name="bottom_right" type="Marker2D" parent="camera_bounds" unique_id=414463866]
 position = Vector2(738, 160)
+
+[node name="note" parent="." unique_id=244955685 instance=ExtResource("3_a3n55")]
+position = Vector2(41, -263)

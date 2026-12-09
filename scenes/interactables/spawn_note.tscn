@@ -113,7 +113,9 @@ color = Color(0, 0, 0, 1)
 
 [node name="interactable_range" type="Area2D" parent="." unique_id=473210333]
 script = ExtResource("1_t3yvt")
-note_contents = "Skibidi bop bop bop yes yes"
+note_title = "Welcome!"
+note_contents = "Find a way out of the bunker.
+The security system is out on break (no hazards)."
 
 [node name="interact_collision" type="CollisionShape2D" parent="interactable_range" unique_id=1912898966]
 position = Vector2(12, 16.5)

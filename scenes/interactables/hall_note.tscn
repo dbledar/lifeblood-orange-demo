@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://1h6as01ha7wi"]
+
+[ext_resource type="Script" uid="uid://dmqog8yhthik3" path="res://scr/interactable.gd" id="1_in26s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(24, 33)
+
+[node name="note" type="Node2D" unique_id=244955685]
+
+[node name="visuals" type="Node2D" parent="." unique_id=1237541478]
+
+[node name="page" type="ColorRect" parent="visuals" unique_id=7916646]
+offset_right = 24.0
+offset_bottom = 33.0
+
+[node name="line" type="ColorRect" parent="visuals" unique_id=1220854665]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 22.0
+offset_bottom = 2.0
+color = Color(0, 0, 0, 1)
+
+[node name="line2" type="ColorRect" parent="visuals" unique_id=1693432065]
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 22.0
+offset_bottom = 4.0
+color = Color(0, 0, 0, 1)
+
+[node name="line3" type="ColorRect" parent="visuals" unique_id=1816257884]
+offset_left = 2.0
+offset_top = 5.0
+offset_right = 22.0
+offset_bottom = 6.0
+color = Color(0, 0, 0, 1)
+
+[node name="line4" type="ColorRect" parent="visuals" unique_id=138079375]
+offset_left = 2.0
+offset_top = 7.0
+offset_right = 22.0
+offset_bottom = 8.0
+color = Color(0, 0, 0, 1)
+
+[node name="line5" type="ColorRect" parent="visuals" unique_id=1708334879]
+offset_left = 2.0
+offset_top = 9.0
+offset_right = 12.0
+offset_bottom = 10.0
+color = Color(0, 0, 0, 1)
+
+[node name="line6" type="ColorRect" parent="visuals" unique_id=315423007]
+offset_left = 2.0
+offset_top = 12.0
+offset_right = 22.0
+offset_bottom = 13.0
+color = Color(0, 0, 0, 1)
+
+[node name="line7" type="ColorRect" parent="visuals" unique_id=1013677114]
+offset_left = 2.0
+offset_top = 14.0
+offset_right = 22.0
+offset_bottom = 15.0
+color = Color(0, 0, 0, 1)
+
+[node name="line8" type="ColorRect" parent="visuals" unique_id=115637404]
+offset_left = 2.0
+offset_top = 16.0
+offset_right = 22.0
+offset_bottom = 17.0
+color = Color(0, 0, 0, 1)
+
+[node name="line9" type="ColorRect" parent="visuals" unique_id=1976120466]
+offset_left = 2.0
+offset_top = 18.0
+offset_right = 7.0
+offset_bottom = 19.0
+color = Color(0, 0, 0, 1)
+
+[node name="line10" type="ColorRect" parent="visuals" unique_id=201334182]
+offset_left = 2.0
+offset_top = 21.0
+offset_right = 22.0
+offset_bottom = 22.0
+color = Color(0, 0, 0, 1)
+
+[node name="line11" type="ColorRect" parent="visuals" unique_id=1066223065]
+offset_left = 2.0
+offset_top = 23.0
+offset_right = 22.0
+offset_bottom = 24.0
+color = Color(0, 0, 0, 1)
+
+[node name="line12" type="ColorRect" parent="visuals" unique_id=1072712598]
+offset_left = 2.0
+offset_top = 25.0
+offset_right = 22.0
+offset_bottom = 26.0
+color = Color(0, 0, 0, 1)
+
+[node name="line13" type="ColorRect" parent="visuals" unique_id=1485322003]
+offset_left = 2.0
+offset_top = 27.0
+offset_right = 22.0
+offset_bottom = 28.0
+color = Color(0, 0, 0, 1)
+
+[node name="line14" type="ColorRect" parent="visuals" unique_id=1774662401]
+offset_left = 2.0
+offset_top = 29.0
+offset_right = 17.0
+offset_bottom = 30.0
+color = Color(0, 0, 0, 1)
+
+[node name="interactable_range" type="Area2D" parent="." unique_id=473210333]
+script = ExtResource("1_in26s")
+note_title = "Log 01"
+note_contents = "LAB LOG 02:
+
+Three days have passed since I brought the bloom into my garden.
+Since then, it has grown wildly, its roots climbing across the walls,
+blossoming more of those flowers. I managed to contain it before it spread outside.
+
+Even in complete darkness, the plant continues to grow. It seems like I have to prune it
+every couple of hours now. Whatever this substance is, it defies the natural order. Or perhaps,
+it brings it out, unadulterated and unbound."
+
+[node name="interact_collision" type="CollisionShape2D" parent="interactable_range" unique_id=1912898966]
+position = Vector2(12, 16.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="prompt" type="Label" parent="." unique_id=119966506]
+offset_left = -11.0
+offset_top = -25.0
+offset_right = 35.0
+offset_bottom = -2.0
+text = "Space"

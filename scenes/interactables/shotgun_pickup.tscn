@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bu5jlu5ghpqcy"]
+
+[ext_resource type="Script" uid="uid://dmqog8yhthik3" path="res://scr/interactable.gd" id="1_sc7qp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xmuj"]
+size = Vector2(56, 16)
+
+[node name="shotgun_pickup" type="Node2D" unique_id=486594478]
+
+[node name="visuals" type="Node2D" parent="." unique_id=969414091]
+
+[node name="shotgun_barrel" type="ColorRect" parent="visuals" unique_id=403272674]
+offset_right = 50.0
+offset_bottom = 8.0
+color = Color(0.28772175, 0.13864294, 0.017612197, 1)
+
+[node name="shotgun_stock" type="ColorRect" parent="visuals" unique_id=389873690]
+offset_right = 8.0
+offset_bottom = 14.0
+rotation = 0.39618975
+color = Color(0.11, 0.11, 0.11, 1)
+
+[node name="interactable_range" type="Area2D" parent="." unique_id=1018063813]
+script = ExtResource("1_sc7qp")
+interaction_type = "Tool"
+note_title = "Shotgun"
+note_contents = "Skibidi bop bop bop yes yes"
+tool_id = "shotgun"
+tool_name = "Shotgun"
+tool_instructions = "Use LMB to shoot your gun.
+Shoot in the air to give yourself a boost. 
+You only have two bullets while in the air.
+Hold jump while shooting to get a larger boost."
+
+[node name="interact_collision" type="CollisionShape2D" parent="interactable_range" unique_id=2021517673]
+position = Vector2(22, 8)
+shape = SubResource("RectangleShape2D_0xmuj")
+
+[node name="prompt" type="Label" parent="." unique_id=1709540690]
+offset_left = -1.0
+offset_top = -25.0
+offset_right = 45.0
+offset_bottom = -2.0
+text = "Space"

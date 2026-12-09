@@ -92,10 +92,11 @@ func _physics_process(delta: float) -> void:
 		ammo = shotgun_ammo
 		grapple_durability = grapple_duration
 
-	if Input.is_action_just_pressed('fire_shotgun'):
+	$shotgun.visible = has_tool('shotgun')
+	if Input.is_action_just_pressed('fire_shotgun') and has_tool('shotgun'):
 		_fire_shotgun()
 
-	if Input.is_action_just_pressed('grapple'):
+	if Input.is_action_just_pressed('grapple') and has_tool('grapple'):
 		_fire_grapple()
 
 	if Input.is_action_just_pressed('interact'):
@@ -254,6 +255,11 @@ func _update_footsteps(delta: float) -> void:
 		footstep_sfx.pitch_scale = randf_range(0.9, 0.85)
 		footstep_sfx.play()
 		footstep_timer = footstep_interval
+
+
+func has_tool(tool_id: String) -> bool:
+	var gameplay := get_parent()
+	return gameplay.tools.has(tool_id)
 
 
 func lose_life() -> void:

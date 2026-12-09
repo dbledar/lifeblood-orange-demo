@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ccpljsq3631vm" path="res://scr/gameplay.gd" id="1_ct7aa"]
 [ext_resource type="PackedScene" uid="uid://doc3vr0plrb5u" path="res://scenes/player.tscn" id="2_l1v76"]
-[ext_resource type="PackedScene" uid="uid://bt0l5w0jhi5f4" path="res://scenes/pause_menu.tscn" id="4_ocj2s"]
-[ext_resource type="PackedScene" uid="uid://b5i1pcre7pgir" path="res://scenes/spawn_room.tscn" id="5_din8e"]
-[ext_resource type="PackedScene" uid="uid://dm1tlm5ip3x6r" path="res://scenes/settings_screen.tscn" id="5_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://bt0l5w0jhi5f4" path="res://scenes/menus/pause_menu.tscn" id="4_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://b5i1pcre7pgir" path="res://scenes/rooms/spawn_room.tscn" id="5_din8e"]
+[ext_resource type="PackedScene" uid="uid://dm1tlm5ip3x6r" path="res://scenes/menus/settings_screen.tscn" id="5_ocj2s"]
 
 [node name="gameplay" type="Node2D" unique_id=1705263960]
 process_mode = 1

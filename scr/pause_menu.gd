@@ -1,7 +1,7 @@
 extends Control
 
-const TITLE_SCREEN = 'res://scenes/title_screen.tscn'
-const SETTINGS_SCREEN = 'res://scenes/settings_screen.tscn'
+const TITLE_SCREEN = 'res://scenes/menus/title_screen.tscn'
+const SETTINGS_SCREEN = 'res://scenes/menus/settings_screen.tscn'
 
 @onready var resume_button: Button = $margin/vbox/center/menu/resume
 @onready var settings_button: Button = $margin/vbox/center/menu/settings

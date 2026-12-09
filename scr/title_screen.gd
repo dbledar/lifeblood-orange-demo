@@ -5,7 +5,7 @@ extends Control
 @onready var quit_button: Button = $margin/vbox/center/menu/quit
 @onready var settings: Control = $settings
 
-const SAVES_SCREEN = 'res://scenes/saves_screen.tscn'
+const SAVES_SCREEN = 'res://scenes/menus/saves_screen.tscn'
 
 
 func _ready() -> void:
