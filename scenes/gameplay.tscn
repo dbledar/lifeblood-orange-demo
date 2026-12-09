@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://bt0l5w0jhi5f4" path="res://scenes/menus/pause_menu.tscn" id="4_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://b5i1pcre7pgir" path="res://scenes/rooms/spawn_room.tscn" id="5_din8e"]
 [ext_resource type="PackedScene" uid="uid://dm1tlm5ip3x6r" path="res://scenes/menus/settings_screen.tscn" id="5_ocj2s"]
+[ext_resource type="AudioStream" uid="uid://bsycewxmocftu" path="res://assets/sound/mus_bass_stem.ogg" id="6_hbo4f"]
+[ext_resource type="AudioStream" uid="uid://usxbs532og5s" path="res://assets/sound/mus_drums_stems.ogg" id="7_ctvyo"]
+[ext_resource type="AudioStream" uid="uid://bmvd4p1kwtr25" path="res://assets/sound/mus_pad_stem.ogg" id="8_qixtg"]
+[ext_resource type="AudioStream" uid="uid://bniatq06bb3ho" path="res://assets/sound/mus_arpeg_stem.ogg" id="9_nt65e"]
+[ext_resource type="AudioStream" uid="uid://db0jv7rgbkikc" path="res://assets/sound/mus_leads_stem.ogg" id="10_bhmdk"]
 
 [node name="gameplay" type="Node2D" unique_id=1705263960]
 process_mode = 1
@@ -25,3 +30,25 @@ position = Vector2(21, -33)
 
 [node name="interact_dialog" type="AcceptDialog" parent="." unique_id=894240913]
 borderless = true
+
+[node name="music_stems" type="Node" parent="." unique_id=187399970]
+
+[node name="bass" type="AudioStreamPlayer" parent="music_stems" unique_id=676595428]
+stream = ExtResource("6_hbo4f")
+bus = &"Music"
+
+[node name="drums" type="AudioStreamPlayer" parent="music_stems" unique_id=1227405736]
+stream = ExtResource("7_ctvyo")
+bus = &"Music"
+
+[node name="pad" type="AudioStreamPlayer" parent="music_stems" unique_id=430633433]
+stream = ExtResource("8_qixtg")
+bus = &"Music"
+
+[node name="arpeg" type="AudioStreamPlayer" parent="music_stems" unique_id=1460144087]
+stream = ExtResource("9_nt65e")
+bus = &"Music"
+
+[node name="lead" type="AudioStreamPlayer" parent="music_stems" unique_id=420605915]
+stream = ExtResource("10_bhmdk")
+bus = &"Music"

@@ -150,7 +150,7 @@ func _fire_shotgun() -> void:
 	query.exclude = [get_rid()]
 	query.collide_with_areas = false
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	shotgun_bullet_start = global_position
+	shotgun_bullet_start = Vector2(global_position.x, global_position.y + 4.0)
 	shotgun_bullet_end = hit.get('position', global_position + aim * shotgun_range)
 	shotgun_bullet_time = 0.33
 

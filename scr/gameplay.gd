@@ -6,7 +6,20 @@ extends Node2D
 @onready var room_container: Node2D = $room_container
 @onready var interact_dialog: AcceptDialog = $interact_dialog
 
+@onready var bass_stem: AudioStreamPlayer = $music_stems/bass
+@onready var drum_stem: AudioStreamPlayer = $music_stems/drums
+@onready var lead_stem: AudioStreamPlayer = $music_stems/lead
+@onready var arpeg_stem: AudioStreamPlayer = $music_stems/arpeg
+@onready var pad_stem: AudioStreamPlayer = $music_stems/pad
+
 const GAMEPLAY_SCENE = 'res://scenes/gameplay.tscn'
+const ROOM_MUSIC := {
+	'spawn_room': ['Pad', 'Arpeg'],
+	'open_room': ['Pad', 'Arpeg', 'Bass', 'Lead'],
+	'shotgun_hallway': ['Pad', 'Arpeg', 'Lead'],
+	'armory': ['Pad'],
+	'exit_room': ['Pad', 'Arpeg', 'Bass', 'Lead', 'Drums'],
+}
 
 var tools: Array = []
 var playtime_before_session := 0
@@ -14,11 +27,13 @@ var session_playtime := 0.0
 var ending_reached := false
 var time_since_last_save := 0.0
 var current_room: Node2D
+var music_stems: Dictionary
 
 
 func _ready() -> void:
 	pause_screen.visible = false
 	settings_screen.visible = false
+	MenuMusic.stop()
 
 	pause_screen.settings_requested.connect(_on_settings_requested)
 	pause_screen.save_requested.connect(_on_save_requested)
@@ -39,9 +54,21 @@ func _ready() -> void:
 
 		player.global_position = data.get('player_position', player.global_position)
 
+	music_stems = {
+		'Bass': bass_stem,
+		'Drums': drum_stem,
+		'Lead': lead_stem,
+		'Pad': pad_stem,
+		'Arpeg': arpeg_stem,
+	}
+	for stem in music_stems.values():
+		stem.volume_db = -60.0
+		stem.play()
+
 	_apply_room_camera_bounds(current_room)
 	_connect_room_trigger(current_room)
 	_remove_collected_tool_pickup(current_room)
+	_set_music_for_room(current_room)
 
 
 func _input(event: InputEvent) -> void:
@@ -152,6 +179,7 @@ func _perform_room_transition(destination: String, spawn_name: StringName) -> vo
 	current_room = next_room
 	_apply_room_camera_bounds(current_room)
 	_remove_collected_tool_pickup(current_room)
+	_set_music_for_room(current_room)
 
 
 func _remove_collected_tool_pickup(room: Node2D) -> void:
@@ -167,6 +195,18 @@ func _remove_collected_tool_pickup(room: Node2D) -> void:
 		if tools.has(tool_id):
 			interactable.get_parent().visible = false
 			interactable.queue_free()
+
+
+func _set_music_for_room(room: Node2D) -> void:
+	var room_name := room.scene_file_path.get_file().get_basename()
+	var active_stems: Array = ROOM_MUSIC.get(room_name, [])
+
+	for stem_name in music_stems:
+		var stem: AudioStreamPlayer = music_stems[stem_name]
+		var target_volume := 0.0 if active_stems.has(stem_name) else -60.0
+
+		var tween := create_tween()
+		tween.tween_property(stem, 'volume_db', target_volume, 2.0)
 
 
 func add_tool(tool_id: String) -> bool:

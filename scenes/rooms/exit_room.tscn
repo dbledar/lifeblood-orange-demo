@@ -37,7 +37,7 @@ position = Vector2(671, -256)
 position = Vector2(146, 0)
 script = ExtResource("2_nnv8w")
 destination_room = "uid://2oid10xoejxn"
-destination_spawn = &"spawn_point_open"
+destination_spawn = &"spawn_point_exit_room"
 
 [node name="transition_collision" type="CollisionShape2D" parent="transition_trigger_hall" unique_id=279781681]
 position = Vector2(-168, -40)
